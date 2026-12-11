@@ -352,3 +352,125 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     .service-card{background:var(--surface);box-shadow:none}
     .edu-card,.exp-content,.cert-item,.contact-card,.tech-item{background:var(--surface)}
 }
+
+/* AI additions */
+.icon-ai{background:linear-gradient(135deg,#22d3ee,#818cf8)}
+.fp-ai{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7)}
+.badge-ai{background:rgba(255,255,255,.92);color:#4f46e5;border:1px solid rgba(79,70,229,.35)}
+.services-grid .service-card:nth-child(4){transition-delay:270ms}
+
+/* ===========================================
+   MOTION UPGRADE
+   =========================================== */
+@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+
+/* Neural network canvas */
+.neural-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+
+/* Typing role line */
+.hero-role{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(.95rem,2.4vw,1.15rem);font-weight:600;color:var(--accent);margin:-.25rem 0 1.1rem;min-height:1.6em}
+.role-prefix{color:var(--accent2);margin-right:.4rem}
+.role-caret{display:inline-block;width:.55em;height:1.1em;margin-left:2px;vertical-align:-.15em;background:var(--accent);animation:caretBlink 1s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+
+/* Flowing gradient text */
+.text-gradient,.text-gradient-alt{background-size:200% auto;animation:wordFloat 4s ease-in-out infinite,gradientFlow 6s linear infinite}
+.text-gradient{background-image:linear-gradient(90deg,var(--accent),#a78bfa,#22d3ee,var(--accent))}
+.text-gradient-alt{background-image:linear-gradient(90deg,var(--accent2),#818cf8,var(--accent2-h),var(--accent2))}
+@keyframes gradientFlow{to{background-position:200% center}}
+
+/* Section heading accent bar */
+.section-head h2{position:relative;padding-bottom:.6rem}
+.section-head h2::after{content:'';position:absolute;left:50%;bottom:0;width:56px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:translateX(-50%) scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1) .2s}
+.section-head.visible h2::after{transform:translateX(-50%) scaleX(1)}
+
+/* Tech ticker */
+.ticker{overflow:hidden;border-block:1px solid var(--border);background:var(--bg-alt);padding:1rem 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;gap:2.5rem;width:max-content;animation:tickerMove 38s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{display:inline-flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:600;color:var(--text-dim);white-space:nowrap}
+.ticker-track i{color:var(--accent)}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+
+/* Rotating gradient border on cards */
+.service-card,.project-card{isolation:isolate}
+.service-card::before,.project-card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--angle),transparent 0 60%,var(--accent),var(--accent2),transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;animation:spinBorder 3.5s linear infinite;pointer-events:none;z-index:2}
+.project-card{position:relative}
+.service-card:hover::before,.project-card:hover::before{opacity:1}
+@keyframes spinBorder{to{--angle:360deg}}
+
+/* Service icon bob */
+.service-card:hover .service-icon{animation:iconFloat 1.2s ease-in-out infinite}
+@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-6deg)}}
+.service-icon{box-shadow:0 8px 24px -8px rgba(99,102,241,.6)}
+
+/* Primary button shine + magnetic smoothing */
+.btn{position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:btnShine 3.5s ease-in-out infinite}
+@keyframes btnShine{0%,60%{left:-60%}100%{left:130%}}
+.magnetic{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s,color .25s}
+
+/* AI placeholder animated */
+.fp-ai{background-size:200% 200%;animation:aiGradient 8s ease infinite}
+.fp-ai i{animation:iconFloat 3s ease-in-out infinite}
+@keyframes aiGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* Timeline draws on scroll */
+.exp-timeline::before{background:var(--border)}
+.exp-timeline::after{content:'';position:absolute;left:7px;top:0;width:2px;height:calc(var(--progress,0) * 100%);background:linear-gradient(180deg,var(--accent),var(--accent2));transition:height .15s linear;border-radius:2px}
+.exp-item .exp-content{transition:border-color .2s,transform .3s,box-shadow .3s}
+.exp-item:hover .exp-content{transform:translateX(6px);box-shadow:0 10px 30px -12px rgba(99,102,241,.35)}
+
+/* Tech item stagger reveal */
+.about-skills .tech-item{opacity:0;transform:translateY(12px)}
+.about-skills.visible .tech-item{animation:tileIn .5s ease forwards;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes tileIn{to{opacity:1;transform:translateY(0)}}
+
+/* Badge dot ring */
+.badge-dot{position:relative}
+.badge-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid #22c55e;animation:ringOut 2s ease-out infinite}
+@keyframes ringOut{from{transform:scale(.6);opacity:.8}to{transform:scale(1.8);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+    .neural-bg{display:none}
+    .ticker-track{animation:none}
+    .about-skills .tech-item{opacity:1;transform:none}
+    .exp-timeline::after{height:100%}
+}
+
+/* ===========================================
+   SIGNATURE EFFECTS
+   =========================================== */
+/* AI terminal */
+.terminal-section{padding:4.5rem 0 0}
+.terminal{max-width:760px;margin:0 auto;border-radius:14px;overflow:hidden;background:#0b0d1a;border:1px solid rgba(99,102,241,.35);box-shadow:0 30px 80px -30px rgba(79,70,229,.55),0 0 0 1px rgba(255,255,255,.03) inset;position:relative}
+.terminal::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.terminal-bar{display:flex;align-items:center;gap:.45rem;padding:.7rem 1rem;background:#121528;border-bottom:1px solid rgba(255,255,255,.06)}
+.t-dot{width:11px;height:11px;border-radius:50%}
+.t-red{background:#ff5f57}.t-yellow{background:#febc2e}.t-green{background:#28c840}
+.terminal-title{margin-left:auto;margin-right:auto;font:500 .78rem ui-monospace,SFMono-Regular,Menlo,monospace;color:#8b90b8;transform:translateX(-20px)}
+.terminal-body{padding:1.25rem 1.4rem 1.5rem;min-height:300px;font:500 .88rem/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9cdf2;white-space:pre-wrap;word-break:break-word}
+.terminal-body .t-prompt{color:#22d3ee}
+.terminal-body .t-cmd{color:#fff}
+.terminal-body .t-key{color:#a78bfa}
+.terminal-body .t-ok{color:#4ade80}
+.terminal-body .t-dim{color:#6b7099}
+.terminal-body .t-caret{display:inline-block;width:.6em;height:1.1em;background:#22d3ee;vertical-align:-.2em;animation:caretBlink 1s steps(1) infinite}
+
+/* Cursor glow (desktop) */
+.cursor-glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.13),rgba(6,182,212,.06) 40%,transparent 70%);pointer-events:none;z-index:0;transition:opacity .4s;will-change:transform}
+.cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:3000;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;will-change:transform;mix-blend-mode:normal}
+.cursor-ring.hovering{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(99,102,241,.12)}
+section,.ticker,.footer{position:relative;z-index:1}
+
+/* Card spotlight follows mouse */
+.service-card,.project-card,.exp-content,.contact-card{background-image:radial-gradient(380px circle at var(--sx,-200px) var(--sy,-200px),rgba(99,102,241,.10),transparent 45%)}
+
+/* Decode text */
+.decoding{font-variant-ligatures:none}
+
+@media(max-width:600px){
+    .terminal-body{font-size:.76rem;padding:1rem;min-height:340px}
+    .terminal-title{display:none}
+}
+@media(prefers-reduced-motion:reduce){.cursor-glow,.cursor-ring{display:none}}

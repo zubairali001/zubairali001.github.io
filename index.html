@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zubair Ali — Unity & Flutter Developer</title>
-    <meta name="description" content="Unity Game Developer & Flutter App Specialist. 20+ published titles, 10M+ downloads. Available for hire.">
+    <title>Zubair Ali — AI Game Engineer & Full-Stack Developer</title>
+    <meta name="description" content="AI Game Engineer & full-stack developer — LLM apps, AI agents, RAG, Unity games and Flutter apps. 20+ published titles, 10M+ downloads. Available for hire.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/fontawesome.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -40,6 +40,7 @@
         <div class="gradient-orb orb-2"></div>
         <div class="gradient-orb orb-3"></div>
         <div class="grid-bg"></div>
+        <canvas class="neural-bg" id="neuralBg" aria-hidden="true"></canvas>
         <div class="particles" id="particles"></div>
     </div>
     <div class="hero-content">
@@ -48,12 +49,16 @@
             Available for Projects
         </div>
         <h1 class="hero-title anim-fade" style="--d:1">
-            I build <span class="text-gradient">games</span> &amp;
+            I build <span class="text-gradient">AI-powered</span> games &amp;
             <span class="text-gradient-alt">apps</span> that people love
         </h1>
+        <p class="hero-role anim-fade" style="--d:1.5">
+            <span class="role-prefix">&gt;_</span>
+            <span class="role-text" id="roleText" data-roles="AI Game Engineer|LLM &amp; RAG Developer|AI Agents Builder|Full-Stack Engineer|Unity Game Developer">AI Game Engineer</span><span class="role-caret" aria-hidden="true"></span>
+        </p>
         <p class="hero-sub anim-fade" style="--d:2">
-            Unity Game Developer &amp; Flutter App Specialist with 4+ years shipping
-            cross-platform experiences — from hyper-casual hits to multiplayer arenas.
+            AI Game Engineer &amp; full-stack developer with 5+ years shipping products —
+            LLM apps, AI agents and RAG, alongside Unity games and Flutter apps.
         </p>
         <div class="hero-btns anim-fade" style="--d:3">
             <a href="#work" class="btn btn-primary">
@@ -77,7 +82,7 @@
                 <span class="stat-label">Downloads</span>
             </div>
             <div class="stat-divider"></div>
-            <div class="stat" data-target="4" data-suffix="+">
+            <div class="stat" data-target="5" data-suffix="+">
                 <span class="stat-num">0</span>
                 <span class="stat-label">Years Experience</span>
             </div>
@@ -88,15 +93,47 @@
     </div>
 </section>
 
+<!-- Tech ticker -->
+<div class="ticker" aria-label="Technologies I work with">
+    <div class="ticker-track">
+        <span><i class="fas fa-brain"></i> LLMs</span><span><i class="fas fa-search"></i> RAG</span><span><i class="fas fa-robot"></i> AI Agents</span><span><i class="fas fa-terminal"></i> Prompt Engineering</span><span><i class="fab fa-react"></i> React</span><span><i class="fas fa-layer-group"></i> Next.js</span><span><i class="fab fa-node-js"></i> Node.js</span><span><i class="fas fa-code"></i> TypeScript</span><span><i class="fas fa-mobile-alt"></i> Flutter</span><span><i class="fas fa-gamepad"></i> Unity</span><span><i class="fas fa-code"></i> C#</span><span><i class="fas fa-database"></i> Firebase</span><span><i class="fas fa-vr-cardboard"></i> AR / VR</span>
+        <span aria-hidden="true"><i class="fas fa-brain"></i> LLMs</span><span aria-hidden="true"><i class="fas fa-search"></i> RAG</span><span aria-hidden="true"><i class="fas fa-robot"></i> AI Agents</span><span aria-hidden="true"><i class="fas fa-terminal"></i> Prompt Engineering</span><span aria-hidden="true"><i class="fab fa-react"></i> React</span><span aria-hidden="true"><i class="fas fa-layer-group"></i> Next.js</span><span aria-hidden="true"><i class="fab fa-node-js"></i> Node.js</span><span aria-hidden="true"><i class="fas fa-code"></i> TypeScript</span><span aria-hidden="true"><i class="fas fa-mobile-alt"></i> Flutter</span><span aria-hidden="true"><i class="fas fa-gamepad"></i> Unity</span><span aria-hidden="true"><i class="fas fa-code"></i> C#</span><span aria-hidden="true"><i class="fas fa-database"></i> Firebase</span><span aria-hidden="true"><i class="fas fa-vr-cardboard"></i> AR / VR</span>
+    </div>
+</div>
+
+<!-- AI terminal -->
+<section class="terminal-section">
+    <div class="container">
+        <div class="terminal fade-up" id="aiTerminal">
+            <div class="terminal-bar">
+                <span class="t-dot t-red"></span><span class="t-dot t-yellow"></span><span class="t-dot t-green"></span>
+                <span class="terminal-title">zubair@ai-lab: ~</span>
+            </div>
+            <div class="terminal-body" id="terminalBody" aria-live="polite"></div>
+        </div>
+    </div>
+</section>
+
 <!-- Services -->
 <section id="services" class="section">
     <div class="container">
         <div class="section-head fade-up">
             <span class="section-tag">What I Do</span>
             <h2>Services</h2>
-            <p>End-to-end development from concept to App Store launch</p>
+            <p>End-to-end development from concept to launch — AI, games and apps</p>
         </div>
         <div class="services-grid">
+            <div class="service-card fade-up">
+                <div class="service-icon icon-ai"><i class="fas fa-robot"></i></div>
+                <h3>AI &amp; LLM Development</h3>
+                <p>AI-powered products built end-to-end — LLM chatbots, AI agents, RAG "chat with your documents" apps, and AI features inside games, web and mobile apps.</p>
+                <ul class="service-tags">
+                    <li>LLM APIs</li>
+                    <li>RAG</li>
+                    <li>AI Agents</li>
+                    <li>Prompt Engineering</li>
+                </ul>
+            </div>
             <div class="service-card fade-up">
                 <div class="service-icon icon-unity"><i class="fas fa-gamepad"></i></div>
                 <h3>Unity Game Development</h3>
@@ -146,12 +183,32 @@
         <!-- Filter tabs -->
         <div class="filter-tabs fade-up">
             <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="ai">AI</button>
             <button class="filter-btn" data-filter="published">Unity Published</button>
             <button class="filter-btn" data-filter="flutter">Flutter</button>
             <button class="filter-btn" data-filter="development">In Development</button>
         </div>
 
         <div class="projects-grid" id="projectsGrid">
+
+            <!-- AI projects -->
+            <div class="project-card fade-up" data-status="ai">
+                <div class="project-img">
+                    <div class="flutter-placeholder fp-ai"><i class="fas fa-file-alt"></i></div>
+                    <span class="project-badge badge-ai">AI · In Dev</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-cat">AI / RAG</span>
+                        <span class="project-year">2026</span>
+                    </div>
+                    <h3>DocuChat — AI Document Assistant</h3>
+                    <p>Full-stack "chat with your PDFs" app built on retrieval-augmented generation. Upload documents, ask questions in plain language, and get streamed answers with page-level citations.</p>
+                    <div class="project-tags">
+                        <span>Next.js</span><span>TypeScript</span><span>RAG</span><span>Claude API</span>
+                    </div>
+                </div>
+            </div>
 
             <!-- Published projects with images -->
             <div class="project-card fade-up" data-status="published">
@@ -500,8 +557,13 @@
         <div class="about-grid">
             <div class="about-text fade-up">
                 <p class="lead">
-                    I'm <strong>Zubair Ali</strong> — a software engineer with <strong>3+ years</strong> shipping games
-                    and apps that real people download, play, and love.
+                    I'm <strong>Zubair Ali</strong> — an AI Game Engineer and full-stack developer with
+                    <strong>5+ years</strong> shipping games and apps that real people download, play, and love.
+                </p>
+                <p>
+                    Today I focus on AI: building LLM-powered features, AI agents and retrieval-augmented
+                    generation (RAG) systems, and bringing intelligent behaviour into games and apps —
+                    from the model layer to the UI players and users touch.
                 </p>
                 <p>
                     I specialize in board and card games, simulation titles, and management games in Unity — plus
@@ -516,11 +578,17 @@
             <div class="about-skills fade-up">
                 <h3>Core Technologies</h3>
                 <div class="tech-grid">
+                    <div class="tech-item"><i class="fas fa-brain"></i> LLMs &amp; Generative AI</div>
+                    <div class="tech-item"><i class="fas fa-search"></i> RAG &amp; Vector Search</div>
+                    <div class="tech-item"><i class="fas fa-robot"></i> AI Agents</div>
+                    <div class="tech-item"><i class="fas fa-terminal"></i> Prompt Engineering</div>
+                    <div class="tech-item"><i class="fab fa-react"></i> React / Next.js</div>
+                    <div class="tech-item"><i class="fab fa-node-js"></i> Node.js / TypeScript</div>
                     <div class="tech-item"><i class="fas fa-gamepad"></i> Unity 3D/2D</div>
                     <div class="tech-item"><i class="fas fa-mobile-alt"></i> Flutter & Dart</div>
                     <div class="tech-item"><i class="fas fa-code"></i> C# & OOP</div>
                     <div class="tech-item"><i class="fas fa-users"></i> Photon PUN/Fusion</div>
-                    <div class="tech-item"><i class="fas fa-robot"></i> AI / NavMesh</div>
+                    <div class="tech-item"><i class="fas fa-route"></i> Game AI / NavMesh</div>
                     <div class="tech-item"><i class="fas fa-vr-cardboard"></i> AR / VR / XR</div>
                     <div class="tech-item"><i class="fas fa-palette"></i> Shader Graph / VFX</div>
                     <div class="tech-item"><i class="fas fa-tachometer-alt"></i> Performance Tuning</div>
@@ -545,7 +613,21 @@
             <div class="exp-timeline fade-up">
                 <div class="exp-item">
                     <div class="exp-dot"></div>
-                    <div class="exp-date">Mar 2025 – Present</div>
+                    <div class="exp-date">May 2026 – Present</div>
+                    <div class="exp-content">
+                        <h3>AI Game Engineer</h3>
+                        <p class="exp-company">Dubai-based company · Remote</p>
+                        <ul>
+                            <li>Engineer AI-powered gameplay systems and intelligent game features in Unity &amp; C#</li>
+                            <li>Integrate AI services and large language models (LLMs) into game experiences and internal tools</li>
+                            <li>Build, test and optimise production-ready features for mobile and desktop</li>
+                            <li>Collaborate with a distributed, cross-functional team across design, engineering and delivery</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-dot"></div>
+                    <div class="exp-date">Mar 2025 – May 2026</div>
                     <div class="exp-content">
                         <h3>Unity Game Developer</h3>
                         <p class="exp-company">Skill Knight Studios · Lahore (On-site)</p>
@@ -634,7 +716,7 @@
         <div class="section-head fade-up">
             <span class="section-tag">Get In Touch</span>
             <h2>Let's Build Something Together</h2>
-            <p>Got a game or app idea? I'd love to hear about it.</p>
+            <p>Got an AI, game or app idea? I'd love to hear about it.</p>
         </div>
         <div class="contact-grid fade-up">
             <a href="mailto:zubair.workspace@gmail.com" class="contact-card">
@@ -664,6 +746,6 @@
     </div>
 </footer>
 
-<script src="js/script.js"></script>
+<script src="js/script.js?v=2"></script>
 </body>
 </html>

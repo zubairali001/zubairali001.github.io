@@ -159,3 +159,214 @@ document.addEventListener('keydown', e => {
         navMenu?.classList.remove('active');
     }
 });
+
+/* ===========================================
+   MOTION UPGRADE
+   =========================================== */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// --- Typing role text ---
+const roleEl = document.getElementById('roleText');
+if (roleEl && !reduceMotion) {
+    const roles = roleEl.dataset.roles.split('|');
+    let ri = 0, ci = roles[0].length, deleting = true;
+    const tick = () => {
+        const word = roles[ri];
+        ci += deleting ? -1 : 1;
+        roleEl.textContent = word.slice(0, ci);
+        let wait = deleting ? 35 : 70;
+        if (!deleting && ci === word.length) { deleting = true; wait = 1800; }
+        else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; wait = 300; }
+        setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2200);
+}
+
+// --- Neural network canvas (hero) ---
+const canvas = document.getElementById('neuralBg');
+if (canvas && !reduceMotion) {
+    const ctx = canvas.getContext('2d');
+    let w, h, nodes = [], visible = true;
+    const mouse = { x: -9999, y: -9999 };
+    const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.offsetWidth; h = canvas.offsetHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(70, (w * h) / 16000)); // ponytail: O(n²) links, fine at ≤70 nodes
+        nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
+        }));
+    };
+    const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4f46e5';
+    let color = accent();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => color = accent());
+    const hexToRgb = hx => { const n = parseInt(hx.replace('#', ''), 16); return `${n >> 16 & 255},${n >> 8 & 255},${n & 255}`; };
+    const draw = () => {
+        if (visible) {
+            const rgb = hexToRgb(color);
+            ctx.clearRect(0, 0, w, h);
+            for (const n of nodes) {
+                n.x += n.vx; n.y += n.vy;
+                if (n.x < 0 || n.x > w) n.vx *= -1;
+                if (n.y < 0 || n.y > h) n.vy *= -1;
+                const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+                if (dm < 140) { n.x += (n.x - mouse.x) / dm * .8; n.y += (n.y - mouse.y) / dm * .8; }
+            }
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (d < 130) {
+                        ctx.strokeStyle = `rgba(${rgb},${(1 - d / 130) * .35})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                    }
+                }
+            }
+            ctx.fillStyle = `rgba(${rgb},.75)`;
+            for (const n of nodes) { ctx.beginPath(); ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2); ctx.fill(); }
+        }
+        requestAnimationFrame(draw);
+    };
+    new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
+    heroEl?.addEventListener('mousemove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    heroEl?.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+    window.addEventListener('resize', resize);
+    resize(); draw();
+}
+
+// --- Timeline draws as you scroll ---
+const timeline = document.querySelector('.exp-timeline');
+if (timeline) {
+    const update = () => {
+        const r = timeline.getBoundingClientRect();
+        const p = (window.innerHeight * .7 - r.top) / r.height;
+        timeline.style.setProperty('--progress', Math.max(0, Math.min(1, p)).toFixed(3));
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+// --- Stagger index for tech tiles ---
+document.querySelectorAll('.about-skills .tech-item').forEach((t, i) => t.style.setProperty('--i', i));
+
+// --- Magnetic hero buttons ---
+if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.hero-btns .btn, .nav-cta').forEach(b => {
+        b.classList.add('magnetic');
+        b.addEventListener('mousemove', e => {
+            const r = b.getBoundingClientRect();
+            b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+        });
+        b.addEventListener('mouseleave', () => b.style.transform = '');
+    });
+}
+
+/* ===========================================
+   SIGNATURE EFFECTS
+   =========================================== */
+
+// --- Live AI terminal ---
+const termBody = document.getElementById('terminalBody');
+if (termBody) {
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const script = [
+        { cmd: 'whoami' },
+        { out: '<span class="t-key">Zubair Ali</span> — AI Game Engineer &amp; Full-Stack Developer' },
+        { cmd: 'cat skills.json' },
+        { out: '{\n  <span class="t-key">"ai"</span>:    ["LLMs", "RAG", "AI Agents", "Prompt Engineering"],\n  <span class="t-key">"web"</span>:   ["React", "Next.js", "Node.js", "TypeScript"],\n  <span class="t-key">"games"</span>: ["Unity", "C#", "Game AI", "AR/VR"],\n  <span class="t-key">"apps"</span>:  ["Flutter", "Dart", "Firebase"]\n}' },
+        { cmd: 'npm run ship --idea="your next product"' },
+        { out: '<span class="t-dim">▸ designing architecture…</span>\n<span class="t-dim">▸ wiring the LLM layer…</span>\n<span class="t-dim">▸ building UI for web &amp; mobile…</span>\n<span class="t-ok">✔ shipped — 20+ titles · 10M+ downloads</span>' },
+        { cmd: 'echo $STATUS' },
+        { out: '<span class="t-ok">● open to AI Engineer roles &amp; freelance projects</span>' }
+    ];
+    const prompt = '<span class="t-prompt">❯</span> ';
+    const caret = '<span class="t-caret"></span>';
+    let html = '';
+    if (reduceMotion) {
+        termBody.innerHTML = script.map(s => s.cmd ? prompt + '<span class="t-cmd">' + esc(s.cmd) + '</span>' : s.out).join('\n') + '\n' + prompt + caret;
+    } else {
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const run = async () => {
+            for (const step of script) {
+                if (step.cmd) {
+                    html += prompt;
+                    for (let i = 1; i <= step.cmd.length; i++) {
+                        termBody.innerHTML = html + '<span class="t-cmd">' + esc(step.cmd.slice(0, i)) + '</span>' + caret;
+                        await sleep(38 + Math.random() * 40);
+                    }
+                    html += '<span class="t-cmd">' + esc(step.cmd) + '</span>\n';
+                    await sleep(350);
+                } else {
+                    for (const line of step.out.split('\n')) {
+                        html += line + '\n';
+                        termBody.innerHTML = html + caret;
+                        await sleep(140);
+                    }
+                    await sleep(500);
+                }
+            }
+            termBody.innerHTML = html + prompt + caret;
+        };
+        const termObs = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { termObs.disconnect(); run(); }
+        }, { threshold: .4 });
+        termObs.observe(termBody);
+    }
+}
+
+// --- Decode / scramble headings ---
+if (!reduceMotion) {
+    const glyphs = '!<>-_\\/[]{}—=+*^?#01ABCDEF';
+    const scramble = el => {
+        const target = el.textContent;
+        let frame = 0;
+        const total = 24;
+        el.classList.add('decoding');
+        const step = () => {
+            const revealed = Math.floor((frame / total) * target.length);
+            el.textContent = target.split('').map((ch, i) =>
+                i < revealed || ch === ' ' ? ch : glyphs[Math.random() * glyphs.length | 0]).join('');
+            if (++frame <= total) requestAnimationFrame(() => setTimeout(step, 28));
+            else { el.textContent = target; el.classList.remove('decoding'); }
+        };
+        step();
+    };
+    const decodeObs = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { decodeObs.unobserve(e.target); scramble(e.target); }
+    }), { threshold: .6 });
+    document.querySelectorAll('.section-head h2').forEach(h => decodeObs.observe(h));
+}
+
+// --- Cursor glow + ring (desktop only) ---
+if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const glow = Object.assign(document.createElement('div'), { className: 'cursor-glow' });
+    const ring = Object.assign(document.createElement('div'), { className: 'cursor-ring' });
+    document.body.append(glow, ring);
+    let tx = innerWidth / 2, ty = innerHeight / 2, gx = tx, gy = ty, rx = tx, ry = ty;
+    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    document.addEventListener('mouseleave', () => { glow.style.opacity = ring.style.opacity = 0; });
+    document.addEventListener('mouseenter', () => { glow.style.opacity = ring.style.opacity = 1; });
+    const follow = () => {
+        gx += (tx - gx) * .08; gy += (ty - gy) * .08;
+        rx += (tx - rx) * .25; ry += (ty - ry) * .25;
+        glow.style.transform = `translate(${gx}px,${gy}px)`;
+        ring.style.transform = `translate(${rx}px,${ry}px)`;
+        requestAnimationFrame(follow);
+    };
+    follow();
+    document.querySelectorAll('a, button, .project-card, .service-card').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+    });
+}
+
+// --- Spotlight inside cards ---
+document.querySelectorAll('.service-card, .project-card, .exp-content, .contact-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+    });
+});
