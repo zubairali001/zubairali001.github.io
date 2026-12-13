@@ -7,15 +7,23 @@
     <meta name="description" content="AI Game Engineer & full-stack developer — LLM apps, AI agents, RAG, Unity games and Flutter apps. 20+ published titles, 10M+ downloads. Available for hire.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/fontawesome.min.css">
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
+<!-- AI boot intro -->
+<div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+        <div class="boot-logo">ZA<span>.</span></div>
+        <div class="boot-lines" id="bootLines"></div>
+        <div class="boot-bar"><span id="bootBar"></span></div>
+    </div>
+</div>
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <!-- Navigation -->
 <nav class="navbar" id="navbar">
     <div class="nav-container">
-        <a href="#home" class="nav-logo">ZA<span class="logo-dot">.</span></a>
+        <a href="#home" class="nav-logo glitch" data-text="ZA.">ZA<span class="logo-dot">.</span></a>
         <ul class="nav-menu" id="navMenu">
             <li><a href="#home" class="nav-link active">Home</a></li>
             <li><a href="#services" class="nav-link">Services</a></li>
@@ -43,10 +51,18 @@
         <canvas class="neural-bg" id="neuralBg" aria-hidden="true"></canvas>
         <div class="particles" id="particles"></div>
     </div>
+    <div class="hero-chips" aria-hidden="true">
+        <span class="chip c1"><i class="fas fa-brain"></i> LLM</span>
+        <span class="chip c2"><i class="fas fa-search"></i> RAG</span>
+        <span class="chip c3"><i class="fas fa-robot"></i> Agents</span>
+        <span class="chip c4"><i class="fas fa-gamepad"></i> Game AI</span>
+        <span class="chip c5"><i class="fas fa-terminal"></i> Prompts</span>
+        <span class="chip c6"><i class="fas fa-code"></i> TypeScript</span>
+    </div>
     <div class="hero-content">
         <div class="hero-badge anim-fade" style="--d:0">
             <span class="badge-dot"></span>
-            Available for Projects
+            Available for AI Projects
         </div>
         <h1 class="hero-title anim-fade" style="--d:1">
             I build <span class="text-gradient">AI-powered</span> games &amp;
@@ -57,8 +73,8 @@
             <span class="role-text" id="roleText" data-roles="AI Game Engineer|LLM &amp; RAG Developer|AI Agents Builder|Full-Stack Engineer|Unity Game Developer">AI Game Engineer</span><span class="role-caret" aria-hidden="true"></span>
         </p>
         <p class="hero-sub anim-fade" style="--d:2">
-            AI Game Engineer &amp; full-stack developer with 5+ years shipping products —
-            LLM apps, AI agents and RAG, alongside Unity games and Flutter apps.
+            AI Game Engineer with 6+ years of experience building intelligent products —
+            LLM apps, AI agents, RAG systems and AI-driven games, shipped across web, mobile and desktop.
         </p>
         <div class="hero-btns anim-fade" style="--d:3">
             <a href="#work" class="btn btn-primary">
@@ -82,7 +98,7 @@
                 <span class="stat-label">Downloads</span>
             </div>
             <div class="stat-divider"></div>
-            <div class="stat" data-target="5" data-suffix="+">
+            <div class="stat" data-target="6" data-suffix="+">
                 <span class="stat-num">0</span>
                 <span class="stat-label">Years Experience</span>
             </div>
@@ -120,29 +136,40 @@
         <div class="section-head fade-up">
             <span class="section-tag">What I Do</span>
             <h2>Services</h2>
-            <p>End-to-end development from concept to launch — AI, games and apps</p>
+            <p>AI-first development — from LLM products and agents to intelligent games and apps</p>
         </div>
         <div class="services-grid">
             <div class="service-card fade-up">
-                <div class="service-icon icon-ai"><i class="fas fa-robot"></i></div>
-                <h3>AI &amp; LLM Development</h3>
-                <p>AI-powered products built end-to-end — LLM chatbots, AI agents, RAG "chat with your documents" apps, and AI features inside games, web and mobile apps.</p>
+                <div class="service-icon icon-ai"><i class="fas fa-brain"></i></div>
+                <h3>LLM Apps &amp; RAG Systems</h3>
+                <p>Production AI products built end-to-end — chatbots, copilots and "chat with your documents" apps grounded in your data with retrieval-augmented generation.</p>
                 <ul class="service-tags">
                     <li>LLM APIs</li>
                     <li>RAG</li>
-                    <li>AI Agents</li>
+                    <li>Vector Search</li>
                     <li>Prompt Engineering</li>
                 </ul>
             </div>
             <div class="service-card fade-up">
-                <div class="service-icon icon-unity"><i class="fas fa-gamepad"></i></div>
-                <h3>Unity Game Development</h3>
-                <p>2D &amp; 3D games for iOS, Android, and PC — from casual puzzlers to immersive 3D sims with multiplayer, AI, and monetization baked in.</p>
+                <div class="service-icon icon-agent"><i class="fas fa-robot"></i></div>
+                <h3>AI Agents &amp; Automation</h3>
+                <p>Agents that use tools, call APIs and work with databases to complete real tasks — with human approval built in where it matters.</p>
                 <ul class="service-tags">
-                    <li>C# / OOP</li>
+                    <li>Tool Calling</li>
+                    <li>Workflows</li>
+                    <li>Node.js</li>
+                    <li>TypeScript</li>
+                </ul>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon icon-unity"><i class="fas fa-gamepad"></i></div>
+                <h3>AI-Powered Game Development</h3>
+                <p>2D &amp; 3D games for iOS, Android and PC with intelligent gameplay — smart NPCs and opponents, procedural content, multiplayer and monetization.</p>
+                <ul class="service-tags">
+                    <li>Game AI / FSM</li>
+                    <li>NavMesh</li>
+                    <li>Unity / C#</li>
                     <li>Photon Fusion</li>
-                    <li>URP / HDRP</li>
-                    <li>AI / NavMesh</li>
                 </ul>
             </div>
             <div class="service-card fade-up">
@@ -177,7 +204,7 @@
         <div class="section-head fade-up">
             <span class="section-tag">Portfolio</span>
             <h2>Featured Projects</h2>
-            <p>Published titles on the App Store &amp; Google Play</p>
+            <p>AI products, AI-driven games and published titles on the App Store &amp; Google Play</p>
         </div>
 
         <!-- Filter tabs -->
@@ -211,7 +238,7 @@
             </div>
 
             <!-- Published projects with images -->
-            <div class="project-card fade-up" data-status="published">
+            <div class="project-card fade-up" data-status="published ai">
                 <div class="project-img">
                     <img src="images/ludo.png" alt="Ludo Pachisi 10" loading="lazy">
                     <span class="project-badge badge-live">Live</span>
@@ -316,7 +343,7 @@
                 </div>
             </div>
 
-            <div class="project-card fade-up" data-status="published">
+            <div class="project-card fade-up" data-status="published ai">
                 <div class="project-img">
                     <img src="images/deer-hunter.png" alt="Wild Deer Hunter" loading="lazy">
                     <span class="project-badge badge-live">Live</span>
@@ -413,7 +440,7 @@
                 </div>
             </div>
 
-            <div class="project-card fade-up" data-status="development">
+            <div class="project-card fade-up" data-status="development ai">
                 <div class="project-img">
                     <img src="images/survival.png" alt="AI Survival Game" loading="lazy">
                     <span class="project-badge badge-dev">In Dev</span>
@@ -431,7 +458,7 @@
                 </div>
             </div>
 
-            <div class="project-card fade-up" data-status="development">
+            <div class="project-card fade-up" data-status="development ai">
                 <div class="project-img">
                     <img src="images/dungeon.png" alt="Procedural Dungeon" loading="lazy">
                     <span class="project-badge badge-dev">In Dev</span>
@@ -558,7 +585,7 @@
             <div class="about-text fade-up">
                 <p class="lead">
                     I'm <strong>Zubair Ali</strong> — an AI Game Engineer and full-stack developer with
-                    <strong>5+ years</strong> shipping games and apps that real people download, play, and love.
+                    <strong>6+ years</strong> shipping games and apps that real people download, play, and love.
                 </p>
                 <p>
                     Today I focus on AI: building LLM-powered features, AI agents and retrieval-augmented
@@ -742,10 +769,11 @@
 <!-- Footer -->
 <footer class="footer">
     <div class="container">
+        <p class="footer-wave" aria-label="Built with curiosity, code and AI">Built with curiosity, code &amp; AI</p>
         <p>&copy; 2026 Zubair Ali. All rights reserved.</p>
     </div>
 </footer>
 
-<script src="js/script.js?v=2"></script>
+<script src="js/script.js?v=4"></script>
 </body>
 </html>
