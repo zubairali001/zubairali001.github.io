@@ -474,3 +474,82 @@ section,.ticker,.footer{position:relative;z-index:1}
     .terminal-title{display:none}
 }
 @media(prefers-reduced-motion:reduce){.cursor-glow,.cursor-ring{display:none}}
+.icon-agent{background:linear-gradient(135deg,#8b5cf6,#22d3ee)}
+.services-grid .service-card:nth-child(5){transition-delay:360ms}
+
+/* ===========================================
+   ANIMATION PACK 3
+   =========================================== */
+/* AI boot intro (auto-hides at 3s even without JS) */
+.boot{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#151a3a,#05060d 70%);color:#c9cdf2;animation:bootAuto .5s ease 3s forwards}
+.boot.done{animation:bootOut .6s cubic-bezier(.7,0,.3,1) forwards}
+.boot.skip{display:none}
+@keyframes bootAuto{to{opacity:0;visibility:hidden}}
+@keyframes bootOut{to{clip-path:circle(0% at 50% 50%);opacity:.6;visibility:hidden}}
+.boot{clip-path:circle(150% at 50% 50%)}
+.boot-inner{width:min(360px,80vw);font:500 .82rem/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+.boot-logo{font:800 2.6rem var(--font);color:#fff;letter-spacing:-.04em;margin-bottom:.8rem;animation:bootPulse 1.2s ease-in-out infinite}
+.boot-logo span{color:#818cf8}
+@keyframes bootPulse{50%{text-shadow:0 0 24px rgba(129,140,248,.8)}}
+.boot-lines{min-height:5.2em}
+.boot-lines div{opacity:0;animation:fadeUp .3s ease forwards}
+.boot-lines .ok{color:#4ade80}
+.boot-bar{height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:.6rem}
+.boot-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#818cf8,#a855f7);transition:width .25s ease}
+
+/* Floating AI chips around the hero */
+.hero-chips{position:absolute;inset:0;z-index:1;pointer-events:none}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:50px;font-size:.8rem;font-weight:600;color:var(--text);background:rgba(255,255,255,.6);border:1px solid var(--border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(79,70,229,.45);opacity:0;animation:chipIn .8s ease forwards,chipFloat 6s ease-in-out infinite;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+.chip i{color:var(--accent)}
+.c1{top:20%;left:7%;animation-delay:1.6s,0s}
+.c2{top:62%;left:5%;animation-delay:1.8s,-2s}
+.c3{top:80%;left:18%;animation-delay:2s,-4s}
+.c4{top:18%;right:7%;animation-delay:1.7s,-1s}
+.c5{top:58%;right:5%;animation-delay:1.9s,-3s}
+.c6{top:80%;right:17%;animation-delay:2.1s,-5s}
+@keyframes chipIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes chipFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media(max-width:1100px){.hero-chips{display:none}}
+
+/* Project image wipe reveal */
+.project-card.fade-up .project-img > img,.project-card.fade-up .project-img > .flutter-placeholder{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1) .15s,transform .4s}
+.project-card.visible .project-img > img,.project-card.visible .project-img > .flutter-placeholder{clip-path:inset(0 0 0 0)}
+
+/* Word-by-word reveal */
+.word-reveal .w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);filter:blur(4px);transition:opacity .5s,transform .5s,filter .5s;transition-delay:calc(var(--i) * 35ms)}
+.word-reveal.visible .w{opacity:1;transform:none;filter:none}
+
+/* Scroll parallax on hero orbs */
+.gradient-orb{translate:0 var(--py,0)}
+
+/* Click spark burst */
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:4000;background:var(--c);box-shadow:0 0 8px var(--c);animation:sparkFly .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sparkFly{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+
+/* Glitch logo */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+.glitch::before{color:#22d3ee}
+.glitch::after{color:#ec4899}
+.glitch:hover::before{opacity:.85;animation:glitchA .35s steps(2) infinite}
+.glitch:hover::after{opacity:.85;animation:glitchB .35s steps(2) infinite}
+@keyframes glitchA{0%{clip-path:inset(0 0 60% 0);transform:translate(-2px,-1px)}50%{clip-path:inset(40% 0 20% 0);transform:translate(2px,1px)}100%{clip-path:inset(70% 0 0 0);transform:translate(-1px,0)}}
+@keyframes glitchB{0%{clip-path:inset(60% 0 0 0);transform:translate(2px,1px)}50%{clip-path:inset(10% 0 50% 0);transform:translate(-2px,-1px)}100%{clip-path:inset(0 0 70% 0);transform:translate(1px,0)}}
+
+/* Footer wave text */
+.footer-wave{margin-bottom:.4rem;font-weight:600;color:var(--text)!important;font-size:.9rem!important}
+.footer-wave .l{display:inline-block;animation:waveLetter 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * 60ms)}
+@keyframes waveLetter{0%,60%,100%{transform:translateY(0);color:inherit}30%{transform:translateY(-6px);color:var(--accent)}}
+
+/* Stat number pop when done */
+.stat-num.pop{animation:statPop .5s ease}
+@keyframes statPop{50%{transform:scale(1.18)}}
+
+@media (prefers-color-scheme: dark){
+    .chip{background:rgba(15,17,35,.6)}
+}
+@media(prefers-reduced-motion:reduce){
+    .boot,.hero-chips{display:none}
+    .project-card .project-img > img,.project-card .project-img > .flutter-placeholder{clip-path:none!important}
+    .word-reveal .w{opacity:1;transform:none;filter:none}
+}

@@ -82,7 +82,7 @@ const countObs = new IntersectionObserver(entries => {
             const p = Math.min((now - start) / dur, 1);
             const ease = 1 - Math.pow(1 - p, 3);
             numEl.textContent = Math.floor(target * ease) + suffix;
-            if (p < 1) requestAnimationFrame(tick);
+            if (p < 1) requestAnimationFrame(tick); else numEl.classList.add('pop');
         };
         requestAnimationFrame(tick);
         countObs.unobserve(el);
@@ -100,7 +100,7 @@ filterBtns.forEach(btn => {
         btn.classList.add('active');
         const f = btn.dataset.filter;
         cards.forEach(c => {
-            const match = f === 'all' || c.dataset.status === f;
+            const match = f === 'all' || c.dataset.status.split(' ').includes(f);
             if (match) {
                 c.hidden = false;
                 // next frame so display:block registers before transition
@@ -370,3 +370,108 @@ document.querySelectorAll('.service-card, .project-card, .exp-content, .contact-
         card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
     });
 });
+
+/* ===========================================
+   ANIMATION PACK 3
+   =========================================== */
+
+// --- AI boot intro (once per session) ---
+const boot = document.getElementById('boot');
+if (boot) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('za-booted') === '1'; sessionStorage.setItem('za-booted', '1'); } catch (_) {}
+    if (seen || reduceMotion) {
+        boot.classList.add('skip');
+    } else {
+        const lines = document.getElementById('bootLines');
+        const bar = document.getElementById('bootBar');
+        const steps = ['> loading neural weights…', '> connecting LLM layer…', '> compiling games & apps…', '<span class="ok">✔ ready</span>'];
+        steps.forEach((s, i) => setTimeout(() => {
+            lines.insertAdjacentHTML('beforeend', `<div>${s}</div>`);
+            bar.style.width = ((i + 1) / steps.length * 100) + '%';
+        }, 250 + i * 380));
+        setTimeout(() => boot.classList.add('done'), 250 + steps.length * 380 + 250);
+    }
+}
+
+// --- Hero chips drift with the mouse (depth parallax) ---
+const chips = document.querySelectorAll('.hero-chips .chip');
+if (chips.length && !reduceMotion) {
+    heroEl?.addEventListener('mousemove', e => {
+        const r = heroEl.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+        chips.forEach((c, i) => {
+            const depth = 14 + (i % 3) * 12;
+            c.style.translate = `${-nx * depth}px ${-ny * depth}px`;
+        });
+    });
+}
+
+// --- Word-by-word reveal for the About lead ---
+document.querySelectorAll('.about-text .lead').forEach(p => {
+    let i = 0;
+    const wrap = node => {
+        [...node.childNodes].forEach(n => {
+            if (n.nodeType === 3) {
+                const frag = document.createDocumentFragment();
+                n.textContent.split(/(\s+)/).forEach(part => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) { frag.append(part); return; }
+                    const s = document.createElement('span');
+                    s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = part;
+                    frag.append(s);
+                });
+                n.replaceWith(frag);
+            } else if (n.nodeType === 1) wrap(n);
+        });
+    };
+    wrap(p);
+    p.classList.add('word-reveal');
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { p.classList.add('visible'); o.disconnect(); } }, { threshold: .3 });
+    o.observe(p);
+});
+
+// --- Scroll parallax on hero orbs ---
+if (!reduceMotion) {
+    const orbs = document.querySelectorAll('.gradient-orb');
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > innerHeight * 1.2) return;
+        orbs.forEach((o, i) => o.style.setProperty('--py', (y * (0.15 + i * 0.12)).toFixed(1) + 'px'));
+    }, { passive: true });
+}
+
+// --- Click spark bursts ---
+if (!reduceMotion) {
+    const colors = ['#22d3ee', '#818cf8', '#a855f7', '#4ade80'];
+    document.addEventListener('click', e => {
+        if (!e.target.closest('a, button, .project-card, .service-card, .chip')) return;
+        for (let i = 0; i < 12; i++) {
+            const s = document.createElement('span');
+            const ang = (Math.PI * 2 * i) / 12 + Math.random() * .4;
+            const dist = 30 + Math.random() * 40;
+            s.className = 'spark';
+            s.style.left = e.clientX - 3 + 'px';
+            s.style.top = e.clientY - 3 + 'px';
+            s.style.setProperty('--c', colors[i % colors.length]);
+            s.style.setProperty('--tx', Math.cos(ang) * dist + 'px');
+            s.style.setProperty('--ty', Math.sin(ang) * dist + 'px');
+            document.body.appendChild(s);
+            s.addEventListener('animationend', () => s.remove());
+        }
+    });
+}
+
+// --- Footer wave letters ---
+const wave = document.querySelector('.footer-wave');
+if (wave && !reduceMotion) {
+    const text = wave.textContent;
+    wave.textContent = '';
+    [...text].forEach((ch, i) => {
+        const s = document.createElement('span');
+        s.className = 'l'; s.style.setProperty('--i', i);
+        s.textContent = ch === ' ' ? ' ' : ch;
+        s.setAttribute('aria-hidden', 'true');
+        wave.appendChild(s);
+    });
+}
