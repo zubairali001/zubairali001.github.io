@@ -729,3 +729,65 @@ section,.ticker,.footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
   .flutter-placeholder::before,.flutter-placeholder::after,.project-img:has(.flutter-placeholder)::before,.badge-live::before,.badge-ai,.badge-dev,.project-card.flip-in{animation:none!important}
 }
+
+/* ===========================================
+   ABOUT & EXPERIENCE ANIMATIONS
+   =========================================== */
+/* About paragraphs slide in, key phrases get a marker sweep */
+.about-text p:not(.lead){opacity:0;transform:translateX(-24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0) * 120ms)}
+.about-text p.in{opacity:1;transform:none}
+mark.hl{color:var(--text);background:linear-gradient(90deg,rgba(99,102,241,.22),rgba(6,182,212,.22)) left 85%/0 40% no-repeat;border-radius:3px;padding:0 2px;transition:background-size .9s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--k,0) * 120ms + .5s)}
+.about-text p.in mark.hl{background-size:100% 40%}
+
+/* Tech tiles: periodic shine wave + icon spin on hover */
+.tech-item{position:relative;overflow:hidden}
+.tech-item::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(99,102,241,.18),transparent);transform:skewX(-20deg);animation:tileShine 6s ease-in-out infinite;animation-delay:calc(var(--i,0) * 90ms + 2s);pointer-events:none}
+@keyframes tileShine{0%,12%{left:-60%}24%,100%{left:140%}}
+.tech-item:hover i{animation:iconSpin .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes iconSpin{from{transform:rotate(-180deg) scale(.4)}to{transform:none}}
+
+/* Timeline: glowing comet runs down the line */
+.exp-timeline{--comet:0}
+.exp-timeline .exp-item:first-child::before{content:'';position:absolute;left:calc(-2rem + 5px);top:0;width:6px;height:60px;border-radius:6px;background:linear-gradient(180deg,transparent,var(--accent2),#fff);box-shadow:0 0 12px var(--accent2);animation:cometRun 5s ease-in infinite;z-index:2;pointer-events:none}
+.exp-timeline{position:relative}
+@keyframes cometRun{0%{transform:translateY(-60px);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(var(--tl-h,900px));opacity:0}}
+
+/* Experience items: alternate slide-in, dot pops with a ripple */
+.exp-item{opacity:0;transform:translateX(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.exp-item:nth-child(even){transform:translateX(-40px)}
+.exp-item.in{opacity:1;transform:none}
+.exp-item .exp-dot{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1) .25s}
+.exp-item.in .exp-dot{transform:scale(1)}
+.exp-item.in .exp-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);animation:ripple 1.2s ease-out .4s both}
+@keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
+.exp-item li{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.exp-item.in li{opacity:1;transform:none}
+.exp-item.in li:nth-child(1){transition-delay:.35s}.exp-item.in li:nth-child(2){transition-delay:.45s}.exp-item.in li:nth-child(3){transition-delay:.55s}.exp-item.in li:nth-child(4){transition-delay:.65s}.exp-item.in li:nth-child(5){transition-delay:.75s}
+.exp-content li::before{transition:transform .25s}
+.exp-content li:hover::before{transform:translateX(4px)}
+.exp-content li:hover{color:var(--text)}
+
+/* Current role: NOW badge + animated gradient border */
+.now-badge{display:inline-flex;align-items:center;gap:.3rem;margin-left:.4rem;padding:.05rem .5rem;border-radius:50px;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#22c55e,#06b6d4);vertical-align:middle}
+.now-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.exp-item.current .exp-content{position:relative;border-color:transparent;background:linear-gradient(var(--bg-alt),var(--bg-alt)) padding-box,linear-gradient(var(--angle,0deg),var(--accent),var(--accent2),#a855f7,var(--accent)) border-box;border:1.5px solid transparent;animation:spinBorder 6s linear infinite}
+.exp-item.current .exp-dot{background:#22c55e}
+
+/* Education: cap tosses, certs slide in with a check */
+.edu-card{opacity:0;transform:scale(.9);transition:opacity .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.edu-card.in{opacity:1;transform:none}
+.edu-card.in .edu-icon i{display:inline-block;animation:capToss 4s ease-in-out 1s infinite}
+@keyframes capToss{0%,70%,100%{transform:none}78%{transform:translateY(-18px) rotate(-20deg)}86%{transform:translateY(-22px) rotate(12deg)}94%{transform:translateY(0) rotate(0)}}
+.cert-item{opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .2s;transition-delay:calc(var(--k,0) * 110ms)}
+.cert-item.in{opacity:1;transform:none}
+.cert-item span:first-child{position:relative;padding-left:1.4rem}
+.cert-item span:first-child::before{content:'✓';position:absolute;left:0;top:50%;width:15px;height:15px;margin-top:-8px;border-radius:50%;display:grid;place-items:center;font-size:.6rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));transform:scale(0) rotate(-90deg);transition:transform .45s cubic-bezier(.3,1.8,.5,1);transition-delay:calc(var(--k,0) * 110ms + .35s)}
+.cert-item.in span:first-child::before{transform:none}
+.cert-item:hover{transform:translateX(-4px);transition-delay:0s}
+
+@media(prefers-reduced-motion:reduce){
+  .about-text p,.exp-item,.exp-item li,.edu-card,.cert-item{opacity:1!important;transform:none!important}
+  .exp-item .exp-dot,.cert-item span:first-child::before{transform:none!important}
+  mark.hl{background-size:100% 40%}
+  .tech-item::after,.exp-timeline .exp-item:first-child::before,.exp-item.current .exp-content,.edu-card .edu-icon i{animation:none!important}
+}
