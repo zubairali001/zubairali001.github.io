@@ -1,4 +1,4 @@
-:HL["/docuchat/_next/static/chunks/0x74njn_4-s4i.css","style"]
+:HL["/docuchat/_next/static/chunks/2glexjn-8q5q8.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"SPlhAl49RgeHfzJQRRyzz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"iXly5HoevPdP8FB2DdzGN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
