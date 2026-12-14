@@ -487,3 +487,15 @@ if (wave && !reduceMotion) {
 // --- Pause service scenes while off-screen ---
 const svcIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
 document.querySelectorAll('.svc-anim').forEach(el => svcIO.observe(el));
+
+// --- About / Experience: reveal items one by one as they scroll in ---
+const inIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); inIO.unobserve(e.target); }
+}), { threshold: .25 });
+document.querySelectorAll('.about-text p, .exp-item, .edu-card, .cert-item').forEach((el, i, all) => {
+    el.style.setProperty('--k', [...el.parentElement.children].indexOf(el));
+    inIO.observe(el);
+});
+const firstExp = document.querySelector('.exp-timeline .exp-item');
+const setTl = () => firstExp && firstExp.style.setProperty('--tl-h', firstExp.parentElement.offsetHeight + 'px');
+setTl(); addEventListener('resize', setTl);
