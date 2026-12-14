@@ -99,10 +99,13 @@ filterBtns.forEach(btn => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const f = btn.dataset.filter;
+        let shown = 0;
         cards.forEach(c => {
             const match = f === 'all' || c.dataset.status.split(' ').includes(f);
             if (match) {
                 c.hidden = false;
+                c.style.setProperty('--d', (shown++ * 60) + 'ms');
+                c.classList.remove('flip-in'); void c.offsetWidth; c.classList.add('flip-in');
                 // next frame so display:block registers before transition
                 requestAnimationFrame(() => c.classList.remove('hiding'));
             } else {
