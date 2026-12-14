@@ -458,44 +458,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .terminal-body .t-caret{display:inline-block;width:.6em;height:1.1em;background:#22d3ee;vertical-align:-.2em;animation:caretBlink 1s steps(1) infinite}
 
 /* Cursor glow (desktop) */
-.cursor-glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.13),rgba(6,182,212,.06) 40%,transparent 70%);pointer-events:none;z-index:0;transition:opacity .4s;will-change:transform}
-.cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:3000;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s;will-change:transform}
-.cursor-ring.hovering{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(99,102,241,.12)}
 section,.ticker,.footer{position:relative;z-index:1}
 
 /* Card spotlight follows mouse */
 .service-card,.project-card,.exp-content,.contact-card{background-image:radial-gradient(380px circle at var(--sx,-200px) var(--sy,-200px),rgba(99,102,241,.10),transparent 45%)}
 
 /* Decode text */
-.decoding{font-variant-ligatures:none}
 
 @media(max-width:600px){
     .terminal-body{font-size:.76rem;padding:1rem;min-height:340px}
     .terminal-title{display:none}
 }
-@media(prefers-reduced-motion:reduce){.cursor-glow,.cursor-ring{display:none}}
 .icon-agent{background:linear-gradient(135deg,#8b5cf6,#22d3ee)}
 .services-grid .service-card:nth-child(5){transition-delay:360ms}
 
 /* ===========================================
    ANIMATION PACK 3
    =========================================== */
-/* AI boot intro (auto-hides at 3s even without JS) */
-.boot{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#151a3a,#05060d 70%);color:#c9cdf2;animation:bootAuto .5s ease 3s forwards}
-.boot.done{animation:bootOut .6s cubic-bezier(.7,0,.3,1) forwards}
-.boot.skip{display:none}
-@keyframes bootAuto{to{opacity:0;visibility:hidden}}
-@keyframes bootOut{to{clip-path:circle(0% at 50% 50%);opacity:.6;visibility:hidden}}
-.boot{clip-path:circle(150% at 50% 50%)}
-.boot-inner{width:min(360px,80vw);font:500 .82rem/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
-.boot-logo{font:800 2.6rem var(--font);color:#fff;letter-spacing:-.04em;margin-bottom:.8rem;animation:bootPulse 1.2s ease-in-out infinite}
-.boot-logo span{color:#818cf8}
-@keyframes bootPulse{50%{text-shadow:0 0 24px rgba(129,140,248,.8)}}
-.boot-lines{min-height:5.2em}
-.boot-lines div{opacity:0;animation:fadeUp .3s ease forwards}
-.boot-lines .ok{color:#4ade80}
-.boot-bar{height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:.6rem}
-.boot-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#818cf8,#a855f7);transition:width .25s ease}
 
 /* Floating AI chips around the hero */
 .hero-chips{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -523,8 +502,6 @@ section,.ticker,.footer{position:relative;z-index:1}
 .gradient-orb{translate:0 var(--py,0)}
 
 /* Click spark burst */
-.spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:4000;background:var(--c);box-shadow:0 0 8px var(--c);animation:sparkFly .7s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes sparkFly{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
 
 /* Glitch logo */
 .glitch{position:relative;display:inline-block}
@@ -537,8 +514,6 @@ section,.ticker,.footer{position:relative;z-index:1}
 @keyframes glitchB{0%{clip-path:inset(60% 0 0 0);transform:translate(2px,1px)}50%{clip-path:inset(10% 0 50% 0);transform:translate(-2px,-1px)}100%{clip-path:inset(0 0 70% 0);transform:translate(1px,0)}}
 
 /* Footer wave text */
-.footer-wave{margin-bottom:.4rem;font-weight:600;color:var(--text)!important;font-size:.9rem!important}
-.footer-wave .l{display:inline-block;animation:waveLetter 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * 60ms)}
 @keyframes waveLetter{0%,60%,100%{transform:translateY(0);color:inherit}30%{transform:translateY(-6px);color:var(--accent)}}
 
 /* Stat number pop when done */
@@ -549,7 +524,7 @@ section,.ticker,.footer{position:relative;z-index:1}
     .chip{background:rgba(15,17,35,.9)}
 }
 @media(prefers-reduced-motion:reduce){
-    .boot,.hero-chips{display:none}
+    .hero-chips{display:none}
     .project-card .project-img > img,.project-card .project-img > .flutter-placeholder{clip-path:none!important}
     .word-reveal .w{opacity:1;transform:none;filter:none}
 }
@@ -845,3 +820,10 @@ mark.hl{color:var(--text);background:linear-gradient(90deg,rgba(99,102,241,.22),
   .contact-grid .contact-card{opacity:1;transform:none;animation:none!important}
 }
 .contact-grid .contact-card.popped{opacity:1;transform:none;animation:none}
+
+/* Impact strip (real results from experience) */
+.impact-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:-1rem 0 2.5rem}
+.impact{padding:1.1rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);text-align:center}
+.impact strong{display:block;font-size:1.7rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.impact span{font-size:.8rem;color:var(--text-dim)}
+@media(max-width:768px){.impact-strip{grid-template-columns:1fr 1fr}}
