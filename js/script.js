@@ -480,3 +480,7 @@ if (wave && !reduceMotion) {
         wave.appendChild(s);
     });
 }
+
+// --- Pause service scenes while off-screen ---
+const svcIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+document.querySelectorAll('.svc-anim').forEach(el => svcIO.observe(el));
