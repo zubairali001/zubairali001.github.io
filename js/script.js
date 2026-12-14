@@ -499,3 +499,21 @@ document.querySelectorAll('.about-text p, .exp-item, .edu-card, .cert-item').for
 const firstExp = document.querySelector('.exp-timeline .exp-item');
 const setTl = () => firstExp && firstExp.style.setProperty('--tl-h', firstExp.parentElement.offsetHeight + 'px');
 setTl(); addEventListener('resize', setTl);
+
+// --- Contact: live Lahore clock + magnetic contact cards ---
+const lt = document.getElementById('lahoreTime');
+if (lt) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' });
+    const tickClock = () => lt.textContent = fmt.format(new Date());
+    tickClock(); setInterval(tickClock, 30000);
+}
+if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.contact-card').forEach(c => {
+        c.addEventListener('animationend', e => { if (e.animationName === 'cardPop') c.classList.add('popped'); });
+        c.addEventListener('mousemove', e => {
+            const r = c.getBoundingClientRect();
+            c.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .06}px, ${(e.clientY - r.top - r.height / 2) * .12 - 2}px)`;
+        });
+        c.addEventListener('mouseleave', () => c.style.transform = '');
+    });
+}
