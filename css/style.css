@@ -68,7 +68,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
 /* Background */
 .hero-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
-.gradient-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.12;animation:orbFloat 20s ease-in-out infinite}
+.gradient-orb{position:absolute;border-radius:50%;opacity:.18;animation:orbFloat 20s ease-in-out infinite}
 .orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(99,102,241,.7),transparent 70%);top:-15%;left:-10%;animation-delay:0s}
 .orb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,.5),transparent 70%);top:50%;right:-8%;animation-delay:-7s;animation-duration:25s}
 .orb-3{width:350px;height:350px;background:radial-gradient(circle,rgba(139,92,246,.45),transparent 70%);bottom:5%;left:25%;animation-delay:-14s;animation-duration:28s}
@@ -394,9 +394,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* Rotating gradient border on cards */
 .service-card,.project-card{isolation:isolate}
-.service-card::before,.project-card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--angle),transparent 0 60%,var(--accent),var(--accent2),transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;animation:spinBorder 3.5s linear infinite;pointer-events:none;z-index:2}
+.service-card::before,.project-card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--angle),transparent 0 60%,var(--accent),var(--accent2),transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
 .project-card{position:relative}
-.service-card:hover::before,.project-card:hover::before{opacity:1}
+.service-card:hover::before,.project-card:hover::before{opacity:1;animation:spinBorder 3.5s linear infinite}
 @keyframes spinBorder{to{--angle:360deg}}
 
 /* Service icon bob */
@@ -459,7 +459,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* Cursor glow (desktop) */
 .cursor-glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.13),rgba(6,182,212,.06) 40%,transparent 70%);pointer-events:none;z-index:0;transition:opacity .4s;will-change:transform}
-.cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:3000;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;will-change:transform;mix-blend-mode:normal}
+.cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:3000;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s;will-change:transform}
 .cursor-ring.hovering{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(99,102,241,.12)}
 section,.ticker,.footer{position:relative;z-index:1}
 
@@ -499,7 +499,7 @@ section,.ticker,.footer{position:relative;z-index:1}
 
 /* Floating AI chips around the hero */
 .hero-chips{position:absolute;inset:0;z-index:1;pointer-events:none}
-.chip{position:absolute;display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:50px;font-size:.8rem;font-weight:600;color:var(--text);background:rgba(255,255,255,.6);border:1px solid var(--border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(79,70,229,.45);opacity:0;animation:chipIn .8s ease forwards,chipFloat 6s ease-in-out infinite;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:50px;font-size:.8rem;font-weight:600;color:var(--text);background:rgba(255,255,255,.9);border:1px solid var(--border);box-shadow:0 10px 30px -12px rgba(79,70,229,.45);opacity:0;animation:chipIn .8s ease forwards,chipFloat 6s ease-in-out infinite;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
 .chip i{color:var(--accent)}
 .c1{top:20%;left:7%;animation-delay:1.6s,0s}
 .c2{top:62%;left:5%;animation-delay:1.8s,-2s}
@@ -546,10 +546,34 @@ section,.ticker,.footer{position:relative;z-index:1}
 @keyframes statPop{50%{transform:scale(1.18)}}
 
 @media (prefers-color-scheme: dark){
-    .chip{background:rgba(15,17,35,.6)}
+    .chip{background:rgba(15,17,35,.9)}
 }
 @media(prefers-reduced-motion:reduce){
     .boot,.hero-chips{display:none}
     .project-card .project-img > img,.project-card .project-img > .flutter-placeholder{clip-path:none!important}
     .word-reveal .w{opacity:1;transform:none;filter:none}
 }
+
+/* ===========================================
+   AI BUILD PIPELINE
+   =========================================== */
+.pipeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;padding-top:.5rem}
+.pipe-line{position:absolute;top:calc(.5rem + 32px);left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.35;border-radius:2px}
+.pipe-packet{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--accent),0 0 22px 6px var(--accent);animation:packetRun 5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes packetRun{0%{left:0;opacity:0}5%{opacity:1}95%{opacity:1}100%{left:100%;opacity:0}}
+.pipe-step{position:relative;text-align:center;padding:0 .4rem;cursor:default}
+.pipe-node{width:64px;height:64px;margin:0 auto 1rem;display:grid;place-items:center;border-radius:20px;background:var(--bg);border:1.5px solid var(--border);color:var(--accent);font-size:1.4rem;position:relative;z-index:1;transition:transform .3s,box-shadow .3s,background .3s,color .3s;animation:nodeHit 5s infinite;animation-delay:calc(var(--n) * 1s + .3s)}
+@keyframes nodeHit{0%,12%,100%{box-shadow:0 0 0 0 transparent}4%{box-shadow:0 0 0 6px rgba(99,102,241,.25),0 0 30px rgba(99,102,241,.5);transform:scale(1.08)}}
+.pipe-step:hover .pipe-node{transform:translateY(-6px) rotate(-6deg);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 14px 30px -10px var(--accent)}
+.pipe-step h4{font-size:1rem;margin-bottom:.35rem}
+.pipe-step p{font-size:.85rem;color:var(--text-dim);line-height:1.5;opacity:.75;transition:opacity .3s}
+.pipe-step:hover p{opacity:1}
+@media(max-width:768px){
+    .pipeline{grid-template-columns:1fr;gap:1.4rem;text-align:left}
+    .pipe-line{top:0;bottom:0;left:31px;right:auto;width:2px;height:auto}
+    .pipe-packet{left:50%!important;animation-name:packetRunY}
+    .pipe-step{display:grid;grid-template-columns:64px 1fr;column-gap:1rem;text-align:left}
+    .pipe-node{grid-row:span 2;margin:0}
+}
+@keyframes packetRunY{0%{top:0;opacity:0}5%{opacity:1}95%{opacity:1}100%{top:100%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.pipe-packet,.pipe-node{animation:none}}
