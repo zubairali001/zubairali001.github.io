@@ -237,10 +237,7 @@ if (canvas && !reduceMotion) {
     heroEl?.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
     window.addEventListener('resize', resize);
     resize();
-    const bootEl = document.getElementById('boot');
-    let bootPlaying = false;
-    try { bootPlaying = !!bootEl && sessionStorage.getItem('za-booted') !== '1'; } catch (_) {}
-    setTimeout(draw, bootPlaying ? 2200 : 0);
+    draw();
 }
 
 // --- Timeline draws as you scroll ---
@@ -323,53 +320,6 @@ if (termBody) {
     }
 }
 
-// --- Decode / scramble headings ---
-if (!reduceMotion) {
-    const glyphs = '!<>-_\\/[]{}—=+*^?#01ABCDEF';
-    const scramble = el => {
-        const target = el.textContent;
-        let frame = 0;
-        const total = 24;
-        el.classList.add('decoding');
-        const step = () => {
-            const revealed = Math.floor((frame / total) * target.length);
-            el.textContent = target.split('').map((ch, i) =>
-                i < revealed || ch === ' ' ? ch : glyphs[Math.random() * glyphs.length | 0]).join('');
-            if (++frame <= total) requestAnimationFrame(() => setTimeout(step, 28));
-            else { el.textContent = target; el.classList.remove('decoding'); }
-        };
-        step();
-    };
-    const decodeObs = new IntersectionObserver(entries => entries.forEach(e => {
-        if (e.isIntersecting) { decodeObs.unobserve(e.target); scramble(e.target); }
-    }), { threshold: .6 });
-    document.querySelectorAll('.section-head h2').forEach(h => decodeObs.observe(h));
-}
-
-// --- Cursor glow + ring (desktop only) ---
-if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const glow = Object.assign(document.createElement('div'), { className: 'cursor-glow' });
-    const ring = Object.assign(document.createElement('div'), { className: 'cursor-ring' });
-    document.body.append(glow, ring);
-    let tx = innerWidth / 2, ty = innerHeight / 2, gx = tx, gy = ty;
-    addEventListener('mousemove', e => {
-        tx = e.clientX; ty = e.clientY;
-        ring.style.transform = `translate(${tx}px,${ty}px)`; // ring sticks to the pointer: no lag
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => { glow.style.opacity = ring.style.opacity = 0; });
-    document.addEventListener('mouseenter', () => { glow.style.opacity = ring.style.opacity = 1; });
-    const follow = () => {
-        gx += (tx - gx) * .18; gy += (ty - gy) * .18;
-        glow.style.transform = `translate(${gx}px,${gy}px)`;
-        requestAnimationFrame(follow);
-    };
-    follow();
-    document.querySelectorAll('a, button, .project-card, .service-card').forEach(el => {
-        el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-        el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
-    });
-}
-
 // --- Spotlight inside cards ---
 document.querySelectorAll('.service-card, .project-card, .exp-content, .contact-card').forEach(card => {
     card.addEventListener('mousemove', e => {
@@ -382,25 +332,6 @@ document.querySelectorAll('.service-card, .project-card, .exp-content, .contact-
 /* ===========================================
    ANIMATION PACK 3
    =========================================== */
-
-// --- AI boot intro (once per session) ---
-const boot = document.getElementById('boot');
-if (boot) {
-    let seen = false;
-    try { seen = sessionStorage.getItem('za-booted') === '1'; sessionStorage.setItem('za-booted', '1'); } catch (_) {}
-    if (seen || reduceMotion) {
-        boot.classList.add('skip');
-    } else {
-        const lines = document.getElementById('bootLines');
-        const bar = document.getElementById('bootBar');
-        const steps = ['> loading neural weights…', '> connecting LLM layer…', '> compiling games & apps…', '<span class="ok">✔ ready</span>'];
-        steps.forEach((s, i) => setTimeout(() => {
-            lines.insertAdjacentHTML('beforeend', `<div>${s}</div>`);
-            bar.style.width = ((i + 1) / steps.length * 100) + '%';
-        }, 250 + i * 380));
-        setTimeout(() => boot.classList.add('done'), 250 + steps.length * 380 + 250);
-    }
-}
 
 // --- Hero chips drift with the mouse (depth parallax) ---
 const chips = document.querySelectorAll('.hero-chips .chip');
@@ -447,41 +378,6 @@ if (!reduceMotion) {
         if (y > innerHeight * 1.2) return;
         orbs.forEach((o, i) => o.style.setProperty('--py', (y * (0.15 + i * 0.12)).toFixed(1) + 'px'));
     }, { passive: true });
-}
-
-// --- Click spark bursts ---
-if (!reduceMotion) {
-    const colors = ['#22d3ee', '#818cf8', '#a855f7', '#4ade80'];
-    document.addEventListener('click', e => {
-        if (!e.target.closest('a, button, .project-card, .service-card, .chip')) return;
-        for (let i = 0; i < 12; i++) {
-            const s = document.createElement('span');
-            const ang = (Math.PI * 2 * i) / 12 + Math.random() * .4;
-            const dist = 30 + Math.random() * 40;
-            s.className = 'spark';
-            s.style.left = e.clientX - 3 + 'px';
-            s.style.top = e.clientY - 3 + 'px';
-            s.style.setProperty('--c', colors[i % colors.length]);
-            s.style.setProperty('--tx', Math.cos(ang) * dist + 'px');
-            s.style.setProperty('--ty', Math.sin(ang) * dist + 'px');
-            document.body.appendChild(s);
-            s.addEventListener('animationend', () => s.remove());
-        }
-    });
-}
-
-// --- Footer wave letters ---
-const wave = document.querySelector('.footer-wave');
-if (wave && !reduceMotion) {
-    const text = wave.textContent;
-    wave.textContent = '';
-    [...text].forEach((ch, i) => {
-        const s = document.createElement('span');
-        s.className = 'l'; s.style.setProperty('--i', i);
-        s.textContent = ch === ' ' ? ' ' : ch;
-        s.setAttribute('aria-hidden', 'true');
-        wave.appendChild(s);
-    });
 }
 
 // --- Pause service scenes while off-screen ---
