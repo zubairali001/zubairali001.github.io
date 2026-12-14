@@ -772,11 +772,8 @@ mark.hl{color:var(--text);background:linear-gradient(90deg,rgba(99,102,241,.22),
    =========================================== */
 #contact{overflow:hidden}
 #contact .container{position:relative}
-/* Sonar rings + paper plane behind the cards */
+/* Paper plane behind the cards */
 .contact-fx{position:absolute;inset:0;pointer-events:none;z-index:0}
-.contact-fx .ring{position:absolute;left:50%;top:62%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;border:1.5px solid rgba(99,102,241,.35);animation:sonar 6s ease-out infinite}
-.contact-fx .ring:nth-child(2){animation-delay:2s}.contact-fx .ring:nth-child(3){animation-delay:4s}
-@keyframes sonar{from{transform:scale(.4);opacity:.9}to{transform:scale(4);opacity:0}}
 .contact-fx .plane{position:absolute;left:0;top:0;font-size:1.3rem;color:var(--accent);opacity:.8;offset-path:path('M-40,260 C150,40 380,320 560,120 S860,60 1000,-40');offset-rotate:auto 45deg;animation:planeFly 9s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(99,102,241,.4))}
 @keyframes planeFly{0%{offset-distance:0%;opacity:0}8%{opacity:.85}85%{opacity:.85}100%{offset-distance:100%;opacity:0}}
 .contact-grid,.contact-hello,.contact-status{position:relative;z-index:1}
