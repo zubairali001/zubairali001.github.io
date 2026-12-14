@@ -673,3 +673,59 @@ section,.ticker,.footer{position:relative;z-index:1}
 @keyframes packetUp{0%{top:96px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:20px;opacity:0}}
 
 @media(prefers-reduced-motion:reduce){.svc-anim *,.svc-anim *::after{animation:none!important;opacity:1!important;transform:none!important}.a-integ .ln::after{transform:scaleX(1)!important}.a-chat .typing{display:none}.a-chat .bot{margin-top:0}}
+
+/* ===========================================
+   PROJECT CARD ANIMATIONS
+   =========================================== */
+/* Placeholder art: orbit rings, floating particles, scan line */
+.flutter-placeholder{position:relative;overflow:hidden}
+.flutter-placeholder i{position:relative;z-index:2;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.flutter-placeholder::before{content:'';position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35);box-shadow:0 0 0 26px rgba(255,255,255,.05),0 0 0 27px rgba(255,255,255,.18);animation:orbitSpin 18s linear infinite}
+.flutter-placeholder::after{content:'';position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.18),transparent);animation:scanDown 4.5s ease-in-out infinite;pointer-events:none}
+.project-card:hover .flutter-placeholder::before{animation-duration:4s}
+.project-card:hover .flutter-placeholder i{animation:iconPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes scanDown{0%{top:-40%}60%,100%{top:110%}}
+@keyframes iconPop{40%{transform:scale(1.3) rotate(-8deg)}}
+
+/* Floating sparks on placeholder art (box-shadow particles, one element) */
+.project-img .flutter-placeholder{background-blend-mode:normal}
+.project-img:has(.flutter-placeholder)::before{content:'';position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7;z-index:1;pointer-events:none;
+  box-shadow:40px 120px rgba(255,255,255,.6),90px 60px rgba(255,255,255,.4),150px 140px rgba(255,255,255,.5),210px 40px rgba(255,255,255,.35),260px 110px rgba(255,255,255,.55),310px 70px rgba(255,255,255,.4),60px 30px rgba(255,255,255,.3),180px 90px rgba(255,255,255,.45);
+  animation:sparksRise 7s linear infinite}
+@keyframes sparksRise{from{transform:translateY(40px)}to{transform:translateY(-60px)}}
+
+/* Image cards: light sweep + richer colour on hover */
+.project-img::after{content:'';position:absolute;top:0;bottom:0;left:-75%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);z-index:3;pointer-events:none}
+.project-card:hover .project-img::after{animation:imgSweep .9s ease}
+.project-card:hover .project-img img{transform:scale(1.08) rotate(.6deg);filter:saturate(1.2) contrast(1.05)}
+.project-img img{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
+@keyframes imgSweep{to{left:130%}}
+
+/* Badges: live dot + shimmering "in dev" */
+.badge-live{display:inline-flex;align-items:center;gap:.35rem;backdrop-filter:none}
+.badge-live::before{content:'';width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:liveDot 1.8s infinite}
+@keyframes liveDot{70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.badge-ai,.badge-dev{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat;animation:badgeShimmer 3s ease-in-out infinite}
+@keyframes badgeShimmer{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+
+/* Title underline + tag wave on hover */
+.project-body h3{display:inline;background:linear-gradient(90deg,var(--accent),var(--accent2)) left bottom/0 2px no-repeat;transition:background-size .4s ease;padding-bottom:2px}
+.project-body h3 + p{margin-top:.5rem}
+.project-card:hover .project-body h3{background-size:100% 2px}
+.project-tags span{transition:transform .25s,background .25s,color .25s,border-color .25s}
+.project-card:hover .project-tags span{transform:translateY(-3px);background:rgba(99,102,241,.14);color:var(--accent);border-color:rgba(99,102,241,.3)}
+.project-card:hover .project-tags span:nth-child(2){transition-delay:.05s}
+.project-card:hover .project-tags span:nth-child(3){transition-delay:.1s}
+.project-card:hover .project-tags span:nth-child(4){transition-delay:.15s}
+.project-card:hover .project-tags span:nth-child(5){transition-delay:.2s}
+.project-card:hover .project-cat{animation:catWiggle .5s ease}
+@keyframes catWiggle{30%{transform:rotate(-4deg) scale(1.08)}60%{transform:rotate(3deg)}}
+
+/* Filter: cards flip in one after another */
+.project-card.flip-in{animation:flipIn .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0ms)}
+@keyframes flipIn{from{opacity:0;transform:perspective(900px) rotateY(-35deg) translateY(20px) scale(.92)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  .flutter-placeholder::before,.flutter-placeholder::after,.project-img:has(.flutter-placeholder)::before,.badge-live::before,.badge-ai,.badge-dev,.project-card.flip-in{animation:none!important}
+}
