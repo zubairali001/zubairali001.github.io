@@ -233,7 +233,11 @@ if (canvas && !reduceMotion) {
     heroEl?.addEventListener('mousemove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     heroEl?.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
     window.addEventListener('resize', resize);
-    resize(); draw();
+    resize();
+    const bootEl = document.getElementById('boot');
+    let bootPlaying = false;
+    try { bootPlaying = !!bootEl && sessionStorage.getItem('za-booted') !== '1'; } catch (_) {}
+    setTimeout(draw, bootPlaying ? 2200 : 0);
 }
 
 // --- Timeline draws as you scroll ---
@@ -344,15 +348,16 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
     const glow = Object.assign(document.createElement('div'), { className: 'cursor-glow' });
     const ring = Object.assign(document.createElement('div'), { className: 'cursor-ring' });
     document.body.append(glow, ring);
-    let tx = innerWidth / 2, ty = innerHeight / 2, gx = tx, gy = ty, rx = tx, ry = ty;
-    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    let tx = innerWidth / 2, ty = innerHeight / 2, gx = tx, gy = ty;
+    addEventListener('mousemove', e => {
+        tx = e.clientX; ty = e.clientY;
+        ring.style.transform = `translate(${tx}px,${ty}px)`; // ring sticks to the pointer: no lag
+    }, { passive: true });
     document.addEventListener('mouseleave', () => { glow.style.opacity = ring.style.opacity = 0; });
     document.addEventListener('mouseenter', () => { glow.style.opacity = ring.style.opacity = 1; });
     const follow = () => {
-        gx += (tx - gx) * .08; gy += (ty - gy) * .08;
-        rx += (tx - rx) * .25; ry += (ty - ry) * .25;
+        gx += (tx - gx) * .18; gy += (ty - gy) * .18;
         glow.style.transform = `translate(${gx}px,${gy}px)`;
-        ring.style.transform = `translate(${rx}px,${ry}px)`;
         requestAnimationFrame(follow);
     };
     follow();
