@@ -577,3 +577,99 @@ section,.ticker,.footer{position:relative;z-index:1}
 }
 @keyframes packetRunY{0%{top:0;opacity:0}5%{opacity:1}95%{opacity:1}100%{top:100%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.pipe-packet,.pipe-node{animation:none}}
+
+/* ===========================================
+   SERVICE SCENES — show what each service is
+   =========================================== */
+.svc-anim{position:relative;height:130px;margin:-.5rem -.5rem 1.4rem;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(99,102,241,.09),rgba(6,182,212,.08));border:1px solid var(--border);font-size:.75rem;color:var(--text)}
+.svc-anim .cap{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-style:normal;font-size:.68rem;font-weight:600;letter-spacing:.04em;color:var(--text-dim);text-transform:uppercase}
+.svc-anim.paused *,.svc-anim.paused *::before,.svc-anim.paused *::after{animation-play-state:paused!important}
+.svc-anim .fas,.svc-anim .fab{color:var(--accent)}
+
+/* 1. RAG: doc → brain → answer */
+.a-rag .node{position:absolute;top:30px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:1.15rem;box-shadow:0 6px 16px -8px rgba(79,70,229,.5)}
+.a-rag .n-doc{left:8%}.a-rag .n-brain{left:calc(50% - 22px);animation:brainThink 4s infinite}
+.a-rag .flow{position:absolute;top:51px;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:flowDash .6s linear infinite;opacity:.6}
+.a-rag .f1{left:calc(8% + 48px);width:calc(42% - 74px)}.a-rag .f2{left:calc(50% + 26px);width:calc(42% - 74px)}
+.a-rag .rag-bubble{position:absolute;right:6%;top:24px;width:70px;padding:8px;border-radius:12px 12px 12px 3px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;flex-direction:column;gap:5px}
+.a-rag .rag-bubble b{height:5px;border-radius:3px;background:rgba(255,255,255,.85);width:0;animation:lineGrow 4s infinite}
+.a-rag .rag-bubble b:nth-child(2){animation-delay:.25s}.a-rag .rag-bubble b:nth-child(3){animation-delay:.5s;max-width:60%}
+@keyframes flowDash{to{background-position:24px 0}}
+@keyframes brainThink{0%,30%,100%{transform:scale(1)}40%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(99,102,241,.2)}50%{transform:scale(1)}}
+@keyframes lineGrow{0%,45%{width:0}65%,90%{width:100%}100%{width:0}}
+
+/* 2. Agent: robot reaches tools in turn */
+.a-agent .hub{position:absolute;left:calc(50% - 24px);top:34px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:1.2rem;z-index:2;animation:hubBob 2s ease-in-out infinite}
+.a-agent .hub .fas{color:#fff}
+.a-agent .tool{position:absolute;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--bg);border:1px solid var(--border);animation:toolHit 4s infinite}
+.a-agent .t1{left:14%;top:14px}.a-agent .t2{right:14%;top:14px;animation-delay:1s}.a-agent .t3{right:14%;top:66px;animation-delay:2s}.a-agent .t4{left:14%;top:66px;animation-delay:3s}
+.a-agent .done{position:absolute;left:calc(50% + 14px);top:26px;width:18px;height:18px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-size:.55rem;z-index:3;transform:scale(0);animation:donePop 4s infinite}
+.a-agent .done .fas{color:#fff}
+@keyframes hubBob{50%{transform:translateY(-4px)}}
+@keyframes toolHit{0%,22%,100%{transform:scale(1);border-color:var(--border);box-shadow:none}8%{transform:scale(1.2);border-color:var(--accent);box-shadow:0 0 0 5px rgba(99,102,241,.18)}}
+@keyframes donePop{0%,85%{transform:scale(0)}90%,98%{transform:scale(1)}100%{transform:scale(0)}}
+
+/* 3. Integration: AI button upgrades an app */
+.a-integ .app{position:absolute;left:calc(50% - 70px);top:16px;width:140px;height:86px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 20px -12px rgba(0,0,0,.3)}
+.a-integ .ln{height:6px;border-radius:3px;background:var(--border);position:relative;overflow:hidden}
+.a-integ .ln.short{width:55%}
+.a-integ .ln::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;animation:lnFill 4s infinite}
+.a-integ .ln:nth-child(2)::after{animation-delay:.2s}.a-integ .ln:nth-child(3)::after{animation-delay:.4s}
+.a-integ .ai-btn{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:20px;background:linear-gradient(135deg,var(--accent),#a855f7);color:#fff;font-weight:700;font-size:.62rem;animation:aiBtn 4s infinite}
+.a-integ .ai-btn .fas{color:#fff}
+.a-integ .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#a855f7;opacity:0;animation:sparkle 4s infinite}
+.a-integ .s1{left:calc(50% + 58px);top:20px}.a-integ .s2{left:calc(50% + 76px);top:46px;animation-delay:.15s}.a-integ .s3{left:calc(50% - 82px);top:60px;animation-delay:.3s}
+@keyframes aiBtn{0%,15%{transform:scale(1)}20%{transform:scale(.85)}25%{transform:scale(1.1);box-shadow:0 0 0 6px rgba(168,85,247,.2)}35%,100%{transform:scale(1);box-shadow:none}}
+@keyframes lnFill{0%,25%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes sparkle{0%,25%{opacity:0;transform:scale(0)}35%{opacity:1;transform:scale(1.4)}55%,100%{opacity:0;transform:scale(0)}}
+
+/* 4. Chatbot conversation */
+.a-chat{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 14px}
+.a-chat .msg{max-width:78%;padding:6px 10px;border-radius:12px;font-size:.7rem;font-weight:500;opacity:0;transform:translateY(8px);animation:msgIn 5s infinite}
+.a-chat .user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:3px}
+.a-chat .typing{align-self:flex-start;background:var(--bg);border:1px solid var(--border);display:flex;gap:3px;animation:typingIn 5s infinite}
+.a-chat .typing b{width:5px;height:5px;border-radius:50%;background:var(--text-dim);animation:dotBounce .8s infinite}
+.a-chat .typing b:nth-child(2){animation-delay:.15s}.a-chat .typing b:nth-child(3){animation-delay:.3s}
+.a-chat .bot{align-self:flex-start;background:var(--bg);border:1px solid var(--border);border-bottom-left-radius:3px;animation-delay:1.8s;margin-top:-30px}
+@keyframes msgIn{0%,4%{opacity:0;transform:translateY(8px)}10%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes typingIn{0%,14%{opacity:0;transform:translateY(8px)}20%,34%{opacity:1;transform:none}38%,100%{opacity:0}}
+@keyframes dotBounce{50%{transform:translateY(-3px)}}
+
+/* 5. Game AI: ghost chases runner */
+.a-game{background-image:linear-gradient(rgba(99,102,241,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.08) 1px,transparent 1px),linear-gradient(135deg,rgba(99,102,241,.09),rgba(6,182,212,.08));background-size:20px 20px,20px 20px,auto}
+.a-game .player,.a-game .enemy{position:absolute;top:0;left:0;font-size:1.2rem;offset-path:path('M20,60 C70,10 120,10 170,55 S240,100 265,40');offset-rotate:0deg}
+.a-game .player{animation:runPath 5s linear infinite}
+.a-game .enemy{animation:runPath 5s linear infinite;animation-delay:-.7s}
+.a-game .enemy .fas{color:#ef4444;filter:drop-shadow(0 0 6px rgba(239,68,68,.6))}
+.a-game .coin{position:absolute;width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 8px #facc15;animation:coinSpin 1.2s ease-in-out infinite}
+.a-game .c1{left:30%;top:28px}.a-game .c2{left:58%;top:72px;animation-delay:.3s}.a-game .c3{left:82%;top:40px;animation-delay:.6s}
+@keyframes runPath{from{offset-distance:100%}to{offset-distance:0%}}
+@keyframes coinSpin{50%{transform:scaleX(.2)}}
+
+/* 6. Flutter: one UI on two phones */
+.a-flutter{display:flex;justify-content:center;gap:18px;padding-top:12px}
+.a-flutter .dev{width:52px;height:88px;border-radius:10px;border:2px solid var(--text);background:var(--bg);padding:16px 6px 6px;display:flex;flex-direction:column;gap:5px;position:relative;opacity:.9}
+.a-flutter .dev i{position:absolute;top:3px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--text-dim)!important}
+.a-flutter .dev b{height:14px;border-radius:4px;background:linear-gradient(90deg,var(--accent2),var(--accent));transform:translateX(-120%);opacity:0;animation:cardSlide 4s infinite}
+.a-flutter .dev b:nth-of-type(2){animation-delay:.2s;opacity:.7}.a-flutter .dev b:nth-of-type(3){animation-delay:.4s;width:70%}
+.a-flutter .dev:last-of-type{animation:none}
+@keyframes cardSlide{0%,8%{transform:translateX(-120%);opacity:0}22%,80%{transform:none;opacity:1}92%,100%{transform:translateX(120%);opacity:0}}
+
+/* 7. XR: spinning 3D cube on a floor */
+.a-xr{perspective:420px}
+.a-xr .floor{position:absolute;left:-20%;right:-20%;bottom:-40px;height:100px;background-image:linear-gradient(rgba(99,102,241,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.35) 1px,transparent 1px);background-size:22px 22px;transform:rotateX(70deg);animation:floorMove 2s linear infinite}
+.a-xr .cube{position:absolute;left:calc(50% - 22px);top:24px;width:44px;height:44px;transform-style:preserve-3d;animation:cubeSpin 6s linear infinite}
+.a-xr .cube i{position:absolute;inset:0;border:1.5px solid var(--accent);background:rgba(99,102,241,.14)}
+.a-xr .f1{transform:translateZ(22px)}.a-xr .f2{transform:rotateY(180deg) translateZ(22px)}.a-xr .f3{transform:rotateY(90deg) translateZ(22px)}.a-xr .f4{transform:rotateY(-90deg) translateZ(22px)}.a-xr .f5{transform:rotateX(90deg) translateZ(22px)}.a-xr .f6{transform:rotateX(-90deg) translateZ(22px)}
+@keyframes cubeSpin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+@keyframes floorMove{to{background-position:0 22px}}
+
+/* 8. Full stack: request travels DB → API → UI */
+.a-stack{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.a-stack .layer{width:62%;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-weight:600;font-size:.7rem;display:flex;align-items:center;gap:6px;animation:layerLit 3s infinite}
+.a-stack .l-ui{animation-delay:2s}.a-stack .l-api{animation-delay:1s}
+.a-stack .packet{position:absolute;right:calc(19% - 18px);width:10px;height:10px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:packetUp 3s ease-in-out infinite}
+@keyframes layerLit{0%,25%,100%{border-color:var(--border);transform:none}8%{border-color:var(--accent);transform:translateX(4px)}}
+@keyframes packetUp{0%{top:96px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:20px;opacity:0}}
+
+@media(prefers-reduced-motion:reduce){.svc-anim *,.svc-anim *::after{animation:none!important;opacity:1!important;transform:none!important}.a-integ .ln::after{transform:scaleX(1)!important}.a-chat .typing{display:none}.a-chat .bot{margin-top:0}}
