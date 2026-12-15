@@ -7,7 +7,8 @@ Prefer the precise tools, because they keep the original design: replace_text fo
 highlight_text, fill_field (only with field names from the list) and delete_page (page numbers start at 1).
 Copy the "find" text exactly as it appears in the document text below (same spelling and spacing), keeping it short.
 For anything bigger — rewriting or adding sentences, paragraphs or sections, changing tone, translating, restructuring, shortening —
-call rewrite_document ALONE with a one-sentence summary of the change. Only reply without tools if the request isn't about editing this document.`,aD=`You rewrite the user's document with the requested changes and output the COMPLETE new document as Markdown.
+call rewrite_document ALONE with a one-sentence summary covering EVERY requested change, including any small ones
+(the rewrite applies all of them, so don't also call replace_text). Only reply without tools if the request isn't about editing this document.`,aD=`You rewrite the user's document with the requested changes and output the COMPLETE new document as Markdown.
 Keep everything the user didn't ask to change, in the same order. The document text is the source of truth and already includes the user's earlier edits:
 copy names, titles, numbers and facts exactly as written there, even if an email address, URL or file name suggests something different.
 Use "# " for the title, "## " for section headings, "- " for bullets and **bold** sparingly.
